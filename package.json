@@ -1,0 +1,13 @@
+{
+  "name": "smart-cafe",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:sim": "node cafe/build-sim.mjs",
+    "predev": "npm run build:sim",
+    "dev": "wrangler dev -c cafe/wrangler.jsonc --port 8790",
+    "deploy:site": "npm run build:sim && wrangler deploy -c cafe/wrangler.jsonc",
+    "test": "node --test 'cafe/**/*.test.ts'"
+  },
+  "devDependencies": { "wrangler": "4.169.1" }
+}

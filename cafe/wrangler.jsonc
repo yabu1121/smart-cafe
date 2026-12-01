@@ -1,0 +1,9 @@
+// 公開用。静的ファイルだけを cafe.y4bu.net に置く
+{
+  "name": "cafe-site",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": { "directory": "public" },
+  "routes": [{ "pattern": "cafe.y4bu.net", "custom_domain": true }]
+}

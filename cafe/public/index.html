@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>スマートカフェ</title>
+<meta name="description" content="24時間営業の東京と同じ時刻と天気のドット絵カフェ。作業のおともに。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23174a45'/><path d='M8 12h14v8a6 6 0 0 1-6 6h-2a6 6 0 0 1-6-6z' fill='%23eaf1ec'/><circle cx='15' cy='9' r='4' fill='%23d8344a'/></svg>">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="room">
+  <h1>スマートカフェ</h1>
+  <div id="stage"><canvas id="scene" aria-hidden="true"></canvas><div id="spots"><button id="speaker" aria-label="スピーカー。BGMと店の音を選ぶ" aria-expanded="false" aria-controls="deck"><span id="now">BGMを選ぶ</span></button></div></div>
+  <p id="clock"><span id="ctext">開店の準備をしています</span><select id="wsel" aria-label="天気を選ぶ" hidden><option>晴れ</option><option>くもり</option><option>雨</option><option>雪</option></select><a id="src" href="privacy.html#weather" target="_blank">出典：気象庁を加工</a></p>
+  <section id="pomo" aria-label="ポモドーロタイマー">
+    <p id="phase">作業</p>
+    <p id="left" role="timer">25:00</p>
+    <div id="pbar"><i></i></div>
+    <div class="btns"><button id="go">始める</button><button id="skip">次へ</button><button id="reset">戻す</button></div>
+    <p id="done"></p>
+    <div class="lens"><label>作業<input id="lwork" type="number" min="1" max="120"></label><label>休憩<input id="lrest" type="number" min="1" max="60"></label></div>
+  </section>
+  <section id="deck" aria-label="BGMと店の音" hidden>
+    <button id="deckclose" aria-label="閉じる">×</button>
+    <h2>BGM　しゃろう</h2>
+    <div id="songs"></div>
+    <p id="bgmnote" role="status"></p>
+    <label>BGMの音量<input id="bgmvol" type="range" min="0" max="100"></label>
+    <h2>店の音</h2>
+    <button id="sound" aria-pressed="false">店の音を出す</button>
+    <label>話し声<input id="v-talk" type="range" min="0" max="100"></label>
+    <label>食器・足音・レジ<input id="v-fx" type="range" min="0" max="100"></label>
+    <label>雨（降っているとき）<input id="v-rain" type="range" min="0" max="100"></label>
+    <p class="credit">曲は<a href="https://www.youtube.com/@Sharou" target="_blank" rel="noopener">しゃろうさんの公式YouTube</a>から。</p>
+  </section>
+  <div id="tv" hidden><div id="yt"></div></div>
+  <a id="legal" href="privacy.html" target="_blank">規約とプライバシー</a>
+</main>
+<dialog id="agree" aria-labelledby="agreet">
+  <h2 id="agreet">BGMを流す前に</h2>
+  <p>BGMはYouTubeの動画を再生します。使うと<a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">YouTube利用規約</a>に同意したことになります。</p>
+  <p>YouTube（Google）にIPアドレスなどが伝わります。詳しくは<a href="privacy.html" target="_blank">このサイトのプライバシーポリシー</a>と<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Googleプライバシーポリシー</a>を読んでください。</p>
+  <div><button id="no">やめる</button><button id="yes" autofocus>同意して流す</button></div>
+</dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>
